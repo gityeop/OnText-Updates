@@ -3,29 +3,29 @@
     <channel>
         <title>OnText Changelog</title>
         <item>
-            <title>Version 1.5.89</title>
-            <pubDate>Mon, 30 Nov 2026 15:30:01 +0000</pubDate>
+            <title>Version 1.5.90</title>
+            <pubDate>Wed, 02 Dec 2026 06:45:35 +0000</pubDate>
             
-            <sparkle:version>114</sparkle:version>
+            <sparkle:version>115</sparkle:version>
             
-            <sparkle:shortVersionString>1.5.89</sparkle:shortVersionString>
+            <sparkle:shortVersionString>1.5.90</sparkle:shortVersionString>
             
             <description>
                 <![CDATA[
-                <h2>✨ v1.5.89 Update</h2>
+                <h2>✨ v1.5.90 Update</h2>
 <ul>
-    <li><strong>Easier ChatGPT sign-in</strong> — After you sign in to ChatGPT in your browser, OnText finishes the sign-in on its own. You no longer need to copy and paste the address from the browser.</li>
-    <li><strong>Clearer Inline AI errors</strong> — When a ChatGPT reply fails, Inline AI now tells you why. If your sign-in has expired, click Sign In Again. If you've hit the usage limit, you'll see when you can try again. For connection problems, click Try Again.</li>
-    <li><strong>Stay signed in</strong> — OnText now renews your ChatGPT sign-in automatically and no longer signs you out when you're briefly offline.</li>
+    <li><strong>Marketplace in the app</strong> — The Action Library is now the Marketplace. Browse and search 290 actions in Settings → Actions → Marketplace and add one with a click. Actions verified by OnText are added right away.</li>
+    <li><strong>One-click install</strong> — Double-click OnText in the new installer window and it moves itself to your Applications folder and opens.</li>
+    <li><strong>Action fixes</strong> — Actions that copy your selection no longer show "Copy Failed". Korean and accented text now reaches scripts exactly as selected, and web search actions keep text with &amp;, + or / intact.</li>
 </ul>
                 ]]>
             </description>
             <enclosure 
-                url="https://gityeop.github.io/OnText-Updates/OnText_v1.5.89.zip" 
-                sparkle:version="114" 
-                sparkle:shortVersionString="1.5.89" 
-                sparkle:edSignature="NwTW4xrPq/QxdjK3vWb8iDwexLRFVzdgBn7A0n0hxJqPD0bBM3Tf5JL83/3g0Lw12p/DD7SSXDKaCw6Cy6mHAg=="
-                length="25567398"
+                url="https://gityeop.github.io/OnText-Updates/OnText_v1.5.90.zip" 
+                sparkle:version="115" 
+                sparkle:shortVersionString="1.5.90" 
+                sparkle:edSignature="hpRIpFVetVhBa3h0LDZxJt+9vP7ygzPrkhyvQKWCjb3vOjsX4ubuXDYM69RxlkqQNHoRr2nFnEdhhcxK+XNqCQ=="
+                length="25716764"
                 type="application/octet-stream" />
         </item>
     </channel>
