@@ -3,29 +3,29 @@
     <channel>
         <title>OnText Changelog</title>
         <item>
-            <title>Version 1.5.90</title>
-            <pubDate>Wed, 02 Dec 2026 06:45:35 +0000</pubDate>
+            <title>Version 1.5.91</title>
+            <pubDate>Mon, 07 Dec 2026 01:47:18 +0000</pubDate>
             
-            <sparkle:version>115</sparkle:version>
+            <sparkle:version>116</sparkle:version>
             
-            <sparkle:shortVersionString>1.5.90</sparkle:shortVersionString>
+            <sparkle:shortVersionString>1.5.91</sparkle:shortVersionString>
             
             <description>
                 <![CDATA[
-                <h2>✨ v1.5.90 Update</h2>
+                <h2>✨ v1.5.91 Update</h2>
 <ul>
-    <li><strong>Marketplace in the app</strong> — The Action Library is now the Marketplace. Browse and search 290 actions in Settings → Actions → Marketplace and add one with a click. Actions verified by OnText are added right away.</li>
-    <li><strong>One-click install</strong> — Double-click OnText in the new installer window and it moves itself to your Applications folder and opens.</li>
-    <li><strong>Action fixes</strong> — Actions that copy your selection no longer show "Copy Failed". Korean and accented text now reaches scripts exactly as selected, and web search actions keep text with &amp;, + or / intact.</li>
+    <li><strong>Replace works again</strong> — Replacing text from Inline AI, action results and spelling suggestions lands back in the app you were typing in, instead of inside OnText. If OnText can't get back to that app, it tells you instead of pasting in the wrong place.</li>
+    <li><strong>Run in Terminal</strong> — Select a command anywhere and run it in a new tab of Terminal or iTerm2. Commands copied from docs with a leading <code>$</code> work too. Find it in the Marketplace under Developer Tools.</li>
+    <li><strong>Open in Finder</strong> — Select a file or folder path and jump straight to it in Finder. Works with <code>~/…</code>, quoted paths and <code>file://</code> links. Find it in the Marketplace under Apps.</li>
 </ul>
                 ]]>
             </description>
             <enclosure 
-                url="https://gityeop.github.io/OnText-Updates/OnText_v1.5.90.zip" 
-                sparkle:version="115" 
-                sparkle:shortVersionString="1.5.90" 
-                sparkle:edSignature="hpRIpFVetVhBa3h0LDZxJt+9vP7ygzPrkhyvQKWCjb3vOjsX4ubuXDYM69RxlkqQNHoRr2nFnEdhhcxK+XNqCQ=="
-                length="25716764"
+                url="https://gityeop.github.io/OnText-Updates/OnText_v1.5.91.zip" 
+                sparkle:version="116" 
+                sparkle:shortVersionString="1.5.91" 
+                sparkle:edSignature="CiCONaCCI0jfJkOxK4unJqfg2XCCDOWOOaUYSi5dzrAPcJ6b+UgGmq8wWM75HYScGI4lB9fUqa3lsPQoAcq+Aw=="
+                length="25721487"
                 type="application/octet-stream" />
         </item>
     </channel>
