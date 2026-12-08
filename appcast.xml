@@ -3,29 +3,27 @@
     <channel>
         <title>OnText Changelog</title>
         <item>
-            <title>Version 1.5.91</title>
-            <pubDate>Mon, 07 Dec 2026 01:47:18 +0000</pubDate>
+            <title>Version 1.5.92</title>
+            <pubDate>Tue, 08 Dec 2026 15:04:44 +0000</pubDate>
             
-            <sparkle:version>116</sparkle:version>
+            <sparkle:version>117</sparkle:version>
             
-            <sparkle:shortVersionString>1.5.91</sparkle:shortVersionString>
+            <sparkle:shortVersionString>1.5.92</sparkle:shortVersionString>
             
             <description>
                 <![CDATA[
-                <h2>✨ v1.5.91 Update</h2>
+                <h2>✨ v1.5.92 Update</h2>
 <ul>
-    <li><strong>Replace works again</strong> — Replacing text from Inline AI, action results and spelling suggestions lands back in the app you were typing in, instead of inside OnText. If OnText can't get back to that app, it tells you instead of pasting in the wrong place.</li>
-    <li><strong>Run in Terminal</strong> — Select a command anywhere and run it in a new tab of Terminal or iTerm2. Commands copied from docs with a leading <code>$</code> work too. Find it in the Marketplace under Developer Tools.</li>
-    <li><strong>Open in Finder</strong> — Select a file or folder path and jump straight to it in Finder. Works with <code>~/…</code>, quoted paths and <code>file://</code> links. Find it in the Marketplace under Apps.</li>
+    <li><strong>One Add menu</strong> — In Settings → Actions, click <strong>Add</strong> and choose <strong>Custom</strong> to make your own action or <strong>Marketplace</strong> to browse ready-made ones. The buttons at the top of Actions also have a cleaner, lighter look.</li>
 </ul>
                 ]]>
             </description>
             <enclosure 
-                url="https://gityeop.github.io/OnText-Updates/OnText_v1.5.91.zip" 
-                sparkle:version="116" 
-                sparkle:shortVersionString="1.5.91" 
-                sparkle:edSignature="CiCONaCCI0jfJkOxK4unJqfg2XCCDOWOOaUYSi5dzrAPcJ6b+UgGmq8wWM75HYScGI4lB9fUqa3lsPQoAcq+Aw=="
-                length="25721487"
+                url="https://gityeop.github.io/OnText-Updates/OnText_v1.5.92.zip" 
+                sparkle:version="117" 
+                sparkle:shortVersionString="1.5.92" 
+                sparkle:edSignature="G1glROTUElvjFuwmZ52cUxG8/7UkuUe85eaee1ga4I8IDvQ9cnNKwJDHfGqERT6A8kEr37AinsL2J9KW35//Dw=="
+                length="25732604"
                 type="application/octet-stream" />
         </item>
     </channel>
