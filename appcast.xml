@@ -3,27 +3,29 @@
     <channel>
         <title>OnText Changelog</title>
         <item>
-            <title>Version 1.5.92</title>
-            <pubDate>Tue, 08 Dec 2026 15:04:44 +0000</pubDate>
+            <title>Version 1.5.93</title>
+            <pubDate>Fri, 11 Dec 2026 07:17:04 +0000</pubDate>
             
-            <sparkle:version>117</sparkle:version>
+            <sparkle:version>118</sparkle:version>
             
-            <sparkle:shortVersionString>1.5.92</sparkle:shortVersionString>
+            <sparkle:shortVersionString>1.5.93</sparkle:shortVersionString>
             
             <description>
                 <![CDATA[
-                <h2>✨ v1.5.92 Update</h2>
+                <h2>✨ v1.5.93 Update</h2>
 <ul>
-    <li><strong>One Add menu</strong> — In Settings → Actions, click <strong>Add</strong> and choose <strong>Custom</strong> to make your own action or <strong>Marketplace</strong> to browse ready-made ones. The buttons at the top of Actions also have a cleaner, lighter look.</li>
+    <li><strong>Free keeps every feature</strong>: After the 7-day trial, Inline AI, scripts, Shortcuts, action keys, excluded apps, regex rules and custom icons all keep working on Free. Actions that were hidden after your trial show up again.</li>
+    <li><strong>A short reminder instead of locks</strong>: Free shows an upgrade reminder once every 30 panel opens. <strong>Continue</strong> works after 3 seconds, or press Esc. A Pro license removes it.</li>
+    <li><strong>A heads-up before your trial ends</strong>: OnText sends a notification the day before your Pro trial ends.</li>
 </ul>
                 ]]>
             </description>
             <enclosure 
-                url="https://gityeop.github.io/OnText-Updates/OnText_v1.5.92.zip" 
-                sparkle:version="117" 
-                sparkle:shortVersionString="1.5.92" 
-                sparkle:edSignature="G1glROTUElvjFuwmZ52cUxG8/7UkuUe85eaee1ga4I8IDvQ9cnNKwJDHfGqERT6A8kEr37AinsL2J9KW35//Dw=="
-                length="25732604"
+                url="https://gityeop.github.io/OnText-Updates/OnText_v1.5.93.zip" 
+                sparkle:version="118" 
+                sparkle:shortVersionString="1.5.93" 
+                sparkle:edSignature="UcvswCwgqg5TD711nVHlJi0a/C4ooNLQ3RFfa+mIU472HifWw6oLDjE7TF7HjX/S94Xanrngaa4wrb+30LoXBA=="
+                length="25761059"
                 type="application/octet-stream" />
         </item>
     </channel>
