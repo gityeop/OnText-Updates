@@ -1,0 +1,93 @@
+name: Update AI models
+
+# Keeps ai-models.json (the default and retired AI models OnText reads) in step with the OpenAI, Anthropic and
+# Google deprecation pages. A changed file is committed straight to main, which publishes it on GitHub Pages.
+# When a page cannot be read or parsed the file is left as it is and one issue reports what failed.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+
+concurrency:
+  group: update-ai-models
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  ISSUE_TITLE: AI model list update failed
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      # The repository root holds every release archive, so only the files this job needs are checked out.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /ai-models.json
+            /tools/
+          sparse-checkout-cone-mode: false
+
+      - name: Test the updater
+        id: test
+        run: |
+          set -o pipefail
+          python3 -m unittest discover -s tools/ai_models -v 2>&1 | tee test.log
+
+      - name: Update ai-models.json
+        id: update
+        run: |
+          set -o pipefail
+          python3 tools/ai_models/update_ai_models.py --file ai-models.json 2>&1 | tee update.log
+
+      - name: Publish the file when it changed
+        id: publish
+        run: |
+          python3 -m json.tool ai-models.json > /dev/null
+          if git diff --quiet -- ai-models.json; then
+            echo "ai-models.json did not change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ai-models.json
+          git commit -m "Update AI model defaults"
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" > /dev/null
+
+      - name: Close the failure issue
+        run: |
+          number=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title \
+            --jq "map(select(.title == \"$ISSUE_TITLE\"))[0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue close "$number" -R "$GITHUB_REPOSITORY" --comment "The update succeeded again: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
+
+      - name: Report the failure in one issue
+        if: failure()
+        run: |
+          {
+            echo "The daily update of \`ai-models.json\` failed, so the file was left unchanged."
+            echo
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo
+            echo "Failed step: test=${{ steps.test.outcome }}, update=${{ steps.update.outcome }}, publish=${{ steps.publish.outcome }}"
+            echo
+            echo '```'
+            tail -n 40 update.log 2>/dev/null || tail -n 40 test.log 2>/dev/null || echo "No log was written."
+            echo '```'
+          } > issue.md
+          number=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title \
+            --jq "map(select(.title == \"$ISSUE_TITLE\"))[0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue comment "$number" -R "$GITHUB_REPOSITORY" --body-file issue.md
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$ISSUE_TITLE" --body-file issue.md
+          fi
