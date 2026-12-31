@@ -20,7 +20,7 @@ from dataclasses import dataclass
 SOURCES = {
     "chatgpt": "https://developers.openai.com/api/docs/deprecations.md",
     "claude": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
-    "gemini": "https://ai.google.dev/gemini-api/docs/deprecations.md.txt",
+    "gemini": "https://aistudio.google.com/docs/deprecations.md",
 }
 
 # What a model name of each provider looks like, and the fewest models its page must yield. A page that parses to
@@ -46,6 +46,9 @@ MONTHS = {
     for name in names
 }
 DATE = re.compile(r"\b([A-Za-z]{3,9})\.? (\d{1,2}), (\d{4})\b")
+HTML_TABLE = re.compile(r"<table\b.*?</table>", re.DOTALL | re.IGNORECASE)
+HTML_ROW = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.DOTALL | re.IGNORECASE)
+HTML_CELL = re.compile(r"<t[hd]\b[^>]*>(.*?)</t[hd]>", re.DOTALL | re.IGNORECASE)
 
 
 class UpdateError(Exception):
@@ -156,13 +159,22 @@ def parse_anthropic(text, today):
     return models
 
 
+def html_table_to_block(match):
+    """An HTML table, matched by HTML_TABLE, rewritten as the `{% table %}` block parse_google reads."""
+    rows = [
+        "\n".join("* " + " ".join(cell.split()) for cell in HTML_CELL.findall(row))
+        for row in HTML_ROW.findall(match.group())
+    ]
+    return "\n".join(["{% table %}", "\n---\n".join(rows), "{% /table %}"])
+
+
 def parse_google(text, today):
-    """Models from the `{% table %}` blocks. A model whose requests Google routes to its replacement still answers,
-    so it is retiring but not retired."""
+    """Models from the page's tables, which are HTML tables or, before December 2026, `{% table %}` blocks. A model
+    whose requests Google routes to its replacement still answers, so it is retiring but not retired."""
     models = {}
     deprecated_section = False
     rows = None  # The rows of the table being read; each row is a list of cells.
-    for line in text.splitlines():
+    for line in HTML_TABLE.sub(html_table_to_block, text).splitlines():
         stripped = line.strip()
         if stripped.startswith("#"):
             deprecated_section = "deprecated" in stripped.lower()
