@@ -7,7 +7,8 @@ about once a day to learn which model to use by default for each AI provider and
 `Update AI models` workflow runs it every day and commits the file when it changed. When a page cannot be read or
 parsed the file is left unchanged and the workflow opens one issue, `AI model list update failed`.
 
-Run the tests, which use copies of the three pages saved in `fixtures/`:
+Run the tests, which use copies of the three pages saved in `fixtures/` (`google_html.md` is the
+Google page after its tables became HTML):
 
 ```sh
 python3 -m unittest discover -s tools/ai_models -v

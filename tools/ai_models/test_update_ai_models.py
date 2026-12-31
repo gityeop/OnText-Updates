@@ -1,4 +1,5 @@
-"""Tests for update_ai_models.py, on copies of the three deprecation pages saved on 2026-12-12."""
+"""Tests for update_ai_models.py, on copies of the three deprecation pages saved on 2026-12-12, and of
+the Google page saved on 2026-12-31, after its tables became HTML."""
 
 import datetime
 import json
@@ -91,6 +92,50 @@ class BuildTests(unittest.TestCase):
         current["defaults"]["gemini"] = ""
         with self.assertRaisesRegex(updater.UpdateError, "gemini"):
             updater.build(current, pages(), TODAY)
+
+
+class GoogleHTMLTests(unittest.TestCase):
+    """The Google page with HTML tables (google_html.md)."""
+
+    def setUp(self):
+        self.text = (FIXTURES / "google_html.md").read_text(encoding="utf-8")
+
+    def parse(self, today="2026-12-31"):
+        return updater.parse_google(self.text, datetime.date.fromisoformat(today))
+
+    def test_reads_the_same_models_as_the_old_layout(self):
+        old = updater.parse_google(pages()["gemini"], TODAY)
+        self.assertGreater(len(old), 90)
+        self.assertEqual(old.keys() - self.parse().keys(), set())
+
+    def test_reads_first_rows_with_th_cells_and_later_rows_with_td_cells(self):
+        models = self.parse()
+        self.assertEqual(models["gemini-3-pro-preview"], updater.Model(True, True, "gemini-3.1-pro-preview"))
+        self.assertEqual(models["gemini-3.1-flash-lite-preview"], updater.Model(True, True, "gemini-3.1-flash-lite"))
+
+    def test_retires_a_model_from_its_shutdown_date_on(self):
+        name = "gemini-3.1-flash-tts-preview"  # Shuts down on January 30, 2027.
+        replacement = "gemini-3.8-flash-tts"
+        self.assertEqual(self.parse("2027-01-29")[name], updater.Model(False, True, replacement))
+        self.assertEqual(self.parse("2027-01-30")[name], updater.Model(True, True, replacement))
+
+    def test_keeps_a_model_without_a_shutdown_date(self):
+        models = self.parse("2099-01-01")
+        self.assertEqual(models["gemini-helium"], updater.Model(False, False, None))
+        self.assertEqual(models["gemini-3.1-pro-preview"], updater.Model(False, False, None))
+        self.assertEqual(models["gemini-3-flash-preview"], updater.Model(False, False, "gemini-3.6-flash"))
+
+    def test_does_not_retire_a_model_routed_to_its_replacement(self):
+        self.assertEqual(self.parse()["gemini-4-argon"], updater.Model(False, True, "gemini-4-carbon"))
+
+    def test_builds_the_same_gemini_result_as_the_old_layout(self):
+        new = {**pages(), "gemini": self.text}
+        self.assertEqual(updater.build(OLD_DEFAULTS, new, TODAY), updater.build(OLD_DEFAULTS, pages(), TODAY))
+
+    def test_rejects_html_tables_with_too_few_models(self):
+        broken = {**pages(), "gemini": self.text[:self.text.index("## Gemini 3 models")]}
+        with self.assertRaisesRegex(updater.UpdateError, "gemini: parsed 7 models"):
+            updater.build(OLD_DEFAULTS, broken, TODAY)
 
 
 class ValidateTests(unittest.TestCase):
